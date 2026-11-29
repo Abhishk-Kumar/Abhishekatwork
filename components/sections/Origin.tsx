@@ -30,7 +30,7 @@ export const Origin: FC = () => {
               I started with a Computer Science diploma in 2021, then moved into a B.Tech in CSE (AI &amp; ML) in 2024. In late 2024 I worked in two directions at once: as a frontend developer on a B2B marketplace, where I learned performance, design systems and shipping to real users, and as an AI research intern, where I learned how to measure RAG quality and cut latency.
             </p>
             <p className="relative">
-              What I then combined both skill sets into my own projects: agents with state machines, quality gates and streaming interfaces. I care about retrieval quality, evaluation and making AI products dependable.
+              I then combined both skill sets into my own projects: agents with state machines, quality gates and streaming interfaces. I care about retrieval quality, evaluation and making AI products dependable.
             </p>
           </div>
 

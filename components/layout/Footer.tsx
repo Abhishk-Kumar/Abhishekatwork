@@ -17,7 +17,7 @@ export const Footer: FC<FooterProps> = ({ hasResumePdf }) => {
   }, [])
 
   return (
-    <footer className="w-full bg-[#0b0a09] relative pt-20 md:pt:28 border-t border-[#262220] overflow-hidden">
+    <footer className="w-full bg-[#0b0a09] relative pt-20 md:pt-28 border-t border-[#262220] overflow-hidden" style={{ containerType: 'inline-size' }}>
       <div className="absolute inset-x-0 top-0 h-full w-full">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-32 bg-[radial-gradient(ellipse_at_50%_0,rgba(255,87,34,.08),transparent_60%)]" />
       </div>
@@ -37,7 +37,7 @@ export const Footer: FC<FooterProps> = ({ hasResumePdf }) => {
         </div>
 
         {/* Three link columns */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 mb-16 md:mb:20">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 mb-16 md:mb-20">
           {/* Col 1: Navigate */}
           <div className="md:col-span-4">
             <h3 className="font-label-caps text-label-caps uppercase tracking-widest text-primary-container text-xs md:text-sm mb-6">
@@ -128,24 +128,26 @@ export const Footer: FC<FooterProps> = ({ hasResumePdf }) => {
             </ul>
           </div>
         </div>
+      </div>
 
-        {/* Giant ABHISHEK KUMAR wordmark */}
-        <div className="overflow-hidden mb-16 md:mb:20" style={{ containerType: 'inline-size' }}>
-          <div
-            className="font-newsreader font-semibold uppercase leading-[0.9] tracking-tight whitespace-nowrap select-none text-center transition-colors duration-300"
-            style={{
-              fontSize: 'clamp(80px, 14cqi, 280px)',
-              color: '#262320',
-              textShadow: '0 0 10px rgba(38,35,32,0.3)',
-              WebkitMaskImage: 'linear-gradient(to bottom, #000 60%, transparent 100%)',
-              maskImage: 'linear-gradient(to bottom, #000 60%, transparent 100%)',
-            }}
-            aria-hidden="true"
-          >
-            ABHISHEK KUMAR
-          </div>
+      {/* Giant ABHISHEK KUMAR wordmark — full-bleed */}
+      <div className="relative z-10 mb-16 md:mb-20">
+        <div
+          className="font-newsreader font-semibold uppercase leading-[0.9] tracking-tight whitespace-nowrap select-none text-center transition-colors duration-300"
+          style={{
+            fontSize: 'clamp(26px, 8.4cqi, 260px)',
+            color: '#262320',
+            textShadow: '0 0 10px rgba(38,35,32,0.3)',
+            WebkitMaskImage: 'linear-gradient(to bottom, #000 60%, transparent 100%)',
+            maskImage: 'linear-gradient(to bottom, #000 60%, transparent 100%)',
+          }}
+          aria-hidden="true"
+        >
+          ABHISHEK KUMAR
         </div>
+      </div>
 
+      <div className="max-w-6xl mx-auto px-6 relative z-10">
         {/* Bottom bar - blueprint spec */}
         <div className="pt-8 border-t border-[#262220] flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="flex flex-col md:items-start md:text-left text-center gap-2">
@@ -153,7 +155,7 @@ export const Footer: FC<FooterProps> = ({ hasResumePdf }) => {
               © {currentYear} Abhishek Kumar. All rights reserved.
             </span>
             <span className="font-label-caps text-label-caps uppercase tracking-widest text-primary-container text-xs">
-              Open to AI Engineer roles — Kanpur / Remote
+              Open to AI Engineer roles — Kanpur, India (Remote)
             </span>
           </div>
           <nav className="flex flex-wrap justify-center gap-4 md:gap-6 text-sm md:text-base text-tertiary" aria-label="Section navigation">

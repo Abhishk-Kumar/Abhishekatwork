@@ -20,7 +20,7 @@ export const Craft: FC = () => {
     },
     {
       period: "Mar 2024 — Mar 2027",
-      title: "B.Tech in CSE (AI & ML)",
+      title: "B.Tech in CSE (AI & ML) (via lateral entry, Mar 2024)",
       org: "Dr. A.P.J. Abdul Kalam Technical University, Kanpur",
       bullets: [
         "Focused studies on machine learning algorithms, artificial intelligence architecture, and data engineering.",
@@ -33,19 +33,6 @@ export const Craft: FC = () => {
   ]
 
   const professionalNodes = [
-    {
-      period: "Now",
-      title: "AI Engineer & Full-Stack Builder",
-      org: "Seeking Full-Time AI Engineer Roles",
-      bullets: [
-        "Shipped Repogent AI: codebase onboarding agent handling 500+ files with LangChain + LangGraph multi-agent pipeline and ChromaDB semantic retrieval.",
-        "Shipped Findly.AI: autonomous research platform with 8-node LangGraph state machine, quality-gated revision loop, and SSRF-hardened FastAPI backend.",
-        "Shipped MediConnect: full-stack healthcare appointment platform with real-time Socket.io messaging and MongoDB aggregation pipelines."
-      ],
-      stack: ["LangGraph", "LangChain", "FastAPI", "Python", "React", "Next.js"],
-      whatILearned: "End-to-end ownership: combining rigorous RAG retrieval, multi-agent state machines, and production-ready full-stack interfaces into dependable AI products.",
-      type: "current"
-    },
     {
       period: "Dec 2024 — Feb 2026",
       title: "Frontend Developer",
@@ -84,8 +71,8 @@ export const Craft: FC = () => {
       skills: "Data Structures, Algorithms, Core Programming"
     },
     {
-      period: "Diploma final year + B.Tech (lateral entry)",
-      skills: "Python, Machine Learning, B.Tech Transition"
+      period: "2023 — 2024",
+      skills: "Diploma final year + B.Tech (lateral entry), Python, Machine Learning, B.Tech Transition"
     },
     {
       period: "2024 — Present",
@@ -200,6 +187,23 @@ export const Craft: FC = () => {
               * Note: Professional internships were conducted part-time / remotely alongside B.Tech studies.
             </span>
           </div>
+
+          {/* NOW status banner */}
+          <div className="mb-10 flex flex-wrap items-center gap-x-6 gap-y-2 p-5 bg-surface-container-low border border-primary/40 rounded-lg">
+            <span className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-primary-container animate-pulse" />
+              <span className="font-label-caps text-label-caps uppercase tracking-widest text-primary-container font-bold">
+                Now
+              </span>
+            </span>
+            <span className="font-headline-sm text-headline-sm text-bone-white">
+              AI Engineer &amp; Full-Stack Builder
+            </span>
+            <span className="font-label-caps text-label-caps uppercase tracking-widest text-on-surface-variant">
+              Seeking Full-Time AI Engineer Roles
+            </span>
+          </div>
+
           <div className="ml-2 md:ml-4 pl-6 md:pl-10 space-y-12 relative before:absolute before:left-0 before:top-2 before:bottom-2 before:w-[1px] before:bg-surface-container-high">
             {professionalNodes.map((node, index) => (
               <div key={index} className="relative group">

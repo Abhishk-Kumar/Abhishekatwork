@@ -92,6 +92,7 @@ export const Epilogue: FC<EpilogueProps> = ({ hasResumePdf }) => {
             <div className="flex flex-col sm:flex-row items-center gap-3">
               <button
                 onClick={handleCopyEmail}
+                aria-label="Copy email address to clipboard"
                 className="flex-1 min-w-[120px] px-4 py-3 bg-primary-container text-surface-container-lowest font-body-sm text-body-sm font-semibold uppercase tracking-wider rounded hover:bg-secondary-container transition-colors flex items-center justify-center gap-1.5"
               >
                 {copied ? <Check className="w-3.5 h-3.5" /> : <Mail className="w-3.5 h-3.5" />}

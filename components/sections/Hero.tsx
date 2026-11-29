@@ -26,13 +26,11 @@ export const Hero: FC<HeroProps> = ({ hasResumePdf }) => {
 
         {/* Monolithic Display Typography */}
 <h1
-          className="font-display-hero text-display-hero-mobile md:text-display-hero text-bone-white tracking-tight mb-4"
+          className="font-display-hero text-display-hero-mobile md:text-display-hero leading-none md:leading-[76px] text-bone-white tracking-tight mb-4"
         >
-          <span className="block mb-8">
-            {profile.name.split(' ')[0]}
-          </span>
-          <span className="italic text-primary-container font-normal">
-            {profile.name.split(' ')[1]}
+          <span className="block">
+            {profile.name.split(' ')[0]}{' '}
+            <span className="italic text-primary-container">{profile.name.split(' ')[1]}</span>
           </span>
         </h1>
 
@@ -50,7 +48,7 @@ export const Hero: FC<HeroProps> = ({ hasResumePdf }) => {
         <p
           className="font-display text-body-lg text-tertiary max-w-2xl leading-relaxed mb-10"
         >
-          I build LLM products end to end: <span className="text-bone-white font-medium">RAG pipelines</span> and <span className="text-bone-white font-medium">multi-agent LangGraph workflows</span>, plus the React and FastAPI apps around them. B.Tech (CSE, AI &amp; ML) student with 1.5+ years of experience, looking for my first full-time <span className="text-bone-white font-medium">AI Engineer role</span>.
+          I build LLM products end-to-end: <span className="text-bone-white font-medium">RAG pipelines</span> and <span className="text-bone-white font-medium">multi-agent LangGraph workflows</span>, plus the React and FastAPI apps around them. B.Tech (CSE, AI &amp; ML) student with 1.5+ years of experience, looking for my first full-time <span className="text-bone-white font-medium">AI Engineer role</span>.
         </p>
 
         {/* Action Buttons */}
@@ -85,36 +83,36 @@ export const Hero: FC<HeroProps> = ({ hasResumePdf }) => {
 
         {/* Recruiter Fast-Scan Strip */}
         <div
-          className="w-full grid grid-cols-2 md:grid-cols-5 gap-4 p-6 bg-surface-container-lowest border border-border-hairline rounded-lg min-h-[200px]"
+          className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 p-6 bg-surface-container-lowest border border-border-hairline rounded-lg"
         >
-          <div className="flex flex-col md:col-span-1">
+          <div className="flex flex-col">
             <span className="font-headline-sm text-bone-white font-semibold">1.5+</span>
             <span className="font-label-caps text-label-caps uppercase tracking-wider text-on-surface-variant mt-1">
               YEARS IN SOFTWARE
             </span>
           </div>
-          <div className="flex flex-col border-t border-primary md:col-span-1">
+          <div className="flex flex-col border-t border-primary">
             <span className="font-headline-sm text-bone-white font-semibold">+35%</span>
             <span className="font-label-caps text-label-caps uppercase tracking-wider text-on-surface-variant mt-1">
               RELEVANCE
             </span>
           </div>
-          <div className="flex flex-col border-t border-primary md:col-span-1">
+          <div className="flex flex-col border-t border-primary">
             <span className="font-headline-sm text-bone-white font-semibold">−30%</span>
             <span className="font-label-caps text-label-caps uppercase tracking-wider text-on-surface-variant mt-1">
               LATENCY
             </span>
           </div>
-          <div className="flex flex-col border-t border-primary md:col-span-1">
+          <div className="flex flex-col border-t border-primary">
             <span className="font-headline-sm text-bone-white font-semibold">62 → 91</span>
             <span className="font-label-caps text-label-caps uppercase tracking-wider text-on-surface-variant mt-1">
               LIGHTHOUSE PERF GAIN
             </span>
           </div>
-          <div className="flex flex-col md:col-span-1 md:col-start-3 md:row-start-2 mx-auto md:mx-0">
-            <span className="font-headline-sm text-bone-white font-semibold">2 Shipped</span>
+          <div className="flex flex-col border-t border-primary sm:col-span-2 lg:col-span-1">
+            <span className="font-headline-sm text-bone-white font-semibold">2</span>
             <span className="font-label-caps text-label-caps uppercase tracking-wider text-on-surface-variant mt-1">
-              AI AGENT PRODUCTS
+              AI AGENT PRODUCTS SHIPPED
             </span>
           </div>
         </div>

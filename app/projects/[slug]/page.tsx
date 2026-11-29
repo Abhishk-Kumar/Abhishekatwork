@@ -4,6 +4,7 @@ import { projects, profile } from '../../../content'
 import Link from 'next/link'
 import { ArrowLeft, ExternalLink, Code, CheckCircle2, ChevronRight, ArrowRight } from 'lucide-react'
 import { notFound } from 'next/navigation'
+import { ArchitectureMap } from '../../../components/project/ArchitectureMap'
 
 interface PageProps {
   params: Promise<{ slug: string }>
@@ -47,9 +48,25 @@ const projectCategory: Record<string, string> = {
   'biz-trade-mart': 'B2B Marketplace',
 }
 
+const projectStatusLabel: Record<string, string> = {
+  'repogent-ai': 'Deployed',
+  'findly-ai': 'Deployed',
+  'mediconnect': 'Live demo · Render',
+  'ombre-ash': 'Concept project',
+  'biz-trade-mart': 'Client work · Private repo',
+}
+
+const projectYear: Record<string, string> = {
+  'repogent-ai': '2024',
+  'findly-ai': '2024',
+  'mediconnect': '2024',
+  'ombre-ash': '2024',
+  'biz-trade-mart': 'Dec 2024 to Feb 2026',
+}
+
 const projectDiagram: Record<string, string[]> = {
   'repogent-ai': ['Repo', 'AST Parse', 'Graph', 'Chat/Scan'],
-  'findly-ai': ['Query', 'Decompose', 'Crawl', 'Synthesize', 'Quality Gate ≥7', 'Finalize (x3)'],
+  'findly-ai': ['Query', 'Decompose', 'Crawl', 'Synthesize', 'Quality Gate ≥7', 'Finalize (up to 3 revisions)'],
   'mediconnect': ['Patient', 'Search', 'Book', 'Consult', 'Record', 'Pay'],
   'ombre-ash': ['Hero', 'Collection', 'Atelier', 'Journal', 'Cart'],
   'biz-trade-mart': ['Catalogue', 'Cart', 'Escrow/Order', 'Dashboard'],
@@ -96,7 +113,7 @@ const engineeringDecisions: Record<string, { decision: string; why: string; trad
     {
       decision: 'Implemented explicit critique-rewrite loop with quality gate ≥7',
       why: 'Ensures research output meets minimum quality before finalization; prevents hallucination cascade',
-      tradeoff: 'Increases latency (max 3 revisions); requires careful prompt engineering for critic'
+      tradeoff: 'Increases latency (max 3 revisions); requires careful prompt engineering for the critic agent'
     },
     {
       decision: 'Used Server-Sent Events (SSE) for live node progression',
@@ -142,6 +159,11 @@ const engineeringDecisions: Record<string, { decision: string; why: string; trad
   ],
 }
 
+const projectMapHeading: Record<string, string> = {
+  'ombre-ash': 'Site Map',
+  'biz-trade-mart': 'User Flow',
+}
+
 const whatIdDoNext: Record<string, string> = {
   'repogent-ai': 'Add direct IDE extension integration for real-time workspace indexing.',
   'findly-ai': 'Support multi-source export formats and collaborative team workspaces.',
@@ -165,20 +187,6 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
   return (
     <article className="min-h-screen bg-background text-on-surface py-20 px-6 md:px-16">
       <div className="max-w-4xl mx-auto space-y-12">
-        {/* 1. Hero: title + one-line outcome + fact strip */}
-        <div className="mb-4">
-          <Image
-            src={projectImages[project.slug]}
-            alt={`${project.title} project screenshot`}
-            width={1920}
-            height={1080}
-            sizes="(max-width: 768px) 100vw, 50vw"
-            quality={85}
-            className="w-full h-64 object-cover rounded-lg border border-border-hairline"
-            priority
-          />
-        </div>
-
         {/* Nav Header */}
         <div className="flex items-center justify-between pb-6 border-b border-border-hairline">
           <Link
@@ -193,6 +201,11 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             <span className="font-label-caps text-label-caps uppercase text-on-surface-variant">
               {project.status}
             </span>
+            {project.slug === 'ombre-ash' && (
+              <span className="font-label-caps text-label-caps uppercase text-on-surface-variant px-2 py-0.5 border border-border-hairline rounded">
+                Concept project
+              </span>
+            )}
           </div>
         </div>
 
@@ -201,30 +214,33 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
           <div className="font-label-caps text-label-caps text-primary-container uppercase tracking-widest">
             Case Study // {projectCategory[project.slug]}
           </div>
-          <h1 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-bone-white">
-            {project.title} — <span className="italic text-primary-container font-light">{project.subtitle}</span>
+          <h1 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-bone-white text-balance">
+            {project.title} —{' '}
+            <span className="italic text-primary-container font-light">
+              {project.slug === 'repogent-ai' ? 'Codebase Onboarding Agent' : project.subtitle}
+            </span>
           </h1>
           <p className="font-body-lg text-body-lg text-tertiary leading-relaxed">
             {project.oneLiner}
           </p>
 
-          {/* Fact Strip */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 pt-4 bg-surface-container-low border border-border-hairline p-6 rounded-lg">
+          {/* Meta Table */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 pt-4 bg-surface-container-low border border-border-hairline p-6 rounded-lg font-mono text-xs">
+            <div>
+              <span className="font-label-caps text-label-caps uppercase tracking-widest text-on-surface-variant block mb-1">Project Type</span>
+              <span className="text-bone-white">{projectCategory[project.slug]}</span>
+            </div>
+            <div>
+              <span className="font-label-caps text-label-caps uppercase tracking-widest text-on-surface-variant block mb-1">Year</span>
+              <span className="text-tertiary">{projectYear[project.slug]}</span>
+            </div>
             <div>
               <span className="font-label-caps text-label-caps uppercase tracking-widest text-on-surface-variant block mb-1">Role</span>
-              <span className="font-body-md text-body-md text-bone-white">{projectRole[project.slug]}</span>
+              <span className="text-tertiary">{projectRole[project.slug]}</span>
             </div>
             <div>
-              <span className="font-label-caps text-label-caps uppercase tracking-widest text-on-surface-variant block mb-1">Stack</span>
-              <span className="font-body-md text-body-md text-tertiary">{project.stack.slice(0, 3).join(', ')}</span>
-            </div>
-            <div>
-              <span className="font-label-caps text-label-caps uppercase tracking-widest text-on-surface-variant block mb-1">Context</span>
-              <span className="font-body-md text-body-md text-tertiary">{projectContext[project.slug]}</span>
-            </div>
-            <div>
-              <span className="font-label-caps text-label-caps uppercase tracking-widest text-on-surface-variant block mb-1">Outcome</span>
-              <span className="font-body-md text-body-md text-tertiary">{projectOutcome[project.slug]}</span>
+              <span className="font-label-caps text-label-caps uppercase tracking-widest text-on-surface-variant block mb-1">Status</span>
+              <span className="text-tertiary">{projectStatusLabel[project.slug]}</span>
             </div>
           </div>
 
@@ -255,116 +271,136 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
           </div>
         </div>
 
-        {/* 2. Clickable Architecture Map */}
+        {/* Hero Screenshot */}
+        <div className="mb-4">
+          <Image
+            src={projectImages[project.slug]}
+            alt={`${project.title} project screenshot`}
+            width={1920}
+            height={1080}
+            sizes="(max-width: 768px) 100vw, 50vw"
+            quality={85}
+            className="w-full h-64 object-cover rounded-lg border border-border-hairline"
+            priority
+          />
+        </div>
+
+        {/* 2. Clickable map */}
         <div className="space-y-4">
-          <h2 className="font-headline-md text-headline-md text-bone-white">Architecture Map</h2>
+          <h2 className="font-headline-md text-headline-md text-bone-white">{projectMapHeading[project.slug] || 'Architecture Map'}</h2>
           <div className="w-full bg-surface-container-lowest border border-border-hairline rounded-lg p-6 overflow-x-auto">
-            <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-tertiary">
-              {projectDiagram[project.slug].map((step, sIdx) => (
-                <span key={sIdx} className="flex items-center gap-2">
-                  <span className="px-3 py-1.5 bg-surface-container-high rounded text-bone-white whitespace-nowrap hover:bg-primary-container hover:text-surface-container-lowest transition-colors cursor-pointer">
-                    {step}
-                  </span>
-                  {sIdx < projectDiagram[project.slug].length - 1 && (
-                    <span className="text-primary-container">→</span>
-                  )}
-                </span>
-              ))}
-            </div>
+            <ArchitectureMap
+              steps={projectDiagram[project.slug]}
+              stepIds={projectDiagram[project.slug].map((_, i) => `step-${i}`)}
+            />
             <p className="font-body-sm text-body-sm text-on-surface-variant mt-4">
               Click a node to scroll to its detailed section below.
             </p>
           </div>
         </div>
 
-        {/* 3. Problem */}
+        {/* 3. Challenge (Problem) */}
         {project.problem && (
-          <div className="space-y-3 p-6 bg-surface-container-low border border-border-hairline rounded-lg">
-            <h3 className="font-headline-sm text-bone-white">The Problem</h3>
+          <div id="challenge" className="space-y-3 p-6 bg-surface-container-low border border-border-hairline rounded-lg scroll-mt-24">
+            <h3 className="font-headline-sm text-bone-white">Challenge</h3>
             <p className="font-body-md text-tertiary leading-relaxed">{project.problem}</p>
           </div>
         )}
 
-        {/* 4. Solution with full architecture diagram */}
-        {project.architecture && (
-          <div className="space-y-4">
-            <h3 className="font-headline-md text-headline-md text-bone-white">Solution</h3>
+        {/* 4. Role */}
+        <div id="role" className="space-y-3 p-6 bg-surface-container-low border border-border-hairline rounded-lg scroll-mt-24">
+          <h3 className="font-headline-sm text-bone-white">Role</h3>
+          <p className="font-body-md text-tertiary leading-relaxed">
+            {projectRole[project.slug]} — {projectContext[project.slug]}
+          </p>
+        </div>
+
+        {/* 5. Approach (Architecture & How It Works) */}
+        <div id="approach" className="space-y-6 scroll-mt-24">
+          <h3 className="font-headline-md text-headline-md text-bone-white">Approach</h3>
+          {project.architecture && (
             <div className="p-6 bg-surface-container-low border border-border-hairline rounded-lg">
               <p className="font-body-md text-tertiary leading-relaxed mb-6">{project.architecture}</p>
-              {/* Full Architecture Diagram */}
-              <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-tertiary">
-                {projectDiagram[project.slug].map((step, sIdx) => (
-                  <span key={sIdx} className="flex items-center gap-2">
-                    <span className="px-3 py-2 bg-surface-container-high rounded text-bone-white whitespace-nowrap">
-                      {step}
+              {!['ombre-ash', 'biz-trade-mart'].includes(project.slug) && (
+                <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-tertiary">
+                  {projectDiagram[project.slug].map((step, sIdx) => (
+                    <span key={sIdx} className="flex items-center gap-2">
+                      <span className="px-3 py-2 bg-surface-container-high rounded text-bone-white whitespace-nowrap">
+                        {step}
+                      </span>
+                      {sIdx < projectDiagram[project.slug].length - 1 && (
+                        <span className="text-primary-container">→</span>
+                      )}
                     </span>
-                    {sIdx < projectDiagram[project.slug].length - 1 && (
-                      <span className="text-primary-container">→</span>
-                    )}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* 5. How It Works (Numbered Pipeline Stages) */}
-        <div className="space-y-4">
-          <h3 className="font-headline-md text-headline-md text-bone-white">How It Works</h3>
-          <div className="space-y-4">
-            {projectDiagram[project.slug].map((step, sIdx) => (
-              <div key={sIdx} className="flex gap-4 p-4 bg-surface-container-low border border-border-hairline rounded-lg">
-                <span className="flex-shrink-0 w-8 h-8 flex items-center justify-center bg-primary-container text-surface-container-lowest font-label-caps text-label-caps rounded-full text-sm">
-                  {sIdx + 1}
-                </span>
-                <div className="flex-1">
-                  <h4 className="font-headline-sm text-bone-white">{step}</h4>
-                  <p className="font-body-md text-tertiary mt-1">
-                    {project.slug === 'repogent-ai' && [
-                      'Repository URL or ZIP is ingested and validated for supported languages.',
-                      'Abstract Syntax Tree parsing extracts symbols, imports, and dependencies across files.',
-                      'Multi-agent graph builds semantic dependency graph with file-to-file relationships.',
-                      'Chat and scan interfaces enable natural-language querying of the generated graph.',
-                    ][sIdx] || ''}
-                    {project.slug === 'findly-ai' && [
-                      'User research question is decomposed into searchable sub-queries.',
-                      'Query decomposition breaks complex questions into atomic search tasks.',
-                      'Web crawler fetches and extracts content from relevant sources.',
-                      'Synthesis agent combines findings into coherent narrative with citations.',
-                      'Quality gate scores draft (1-10); triggers rewrite if below 7.',
-                      'Final revision produces comprehensive cited research brief.',
-                    ][sIdx] || ''}
-                    {project.slug === 'mediconnect' && [
-                      'Patient searches for doctors by specialty, location, and availability.',
-                      'Real-time availability search with conflict-free booking logic.',
-                      'Appointment booking with JWT refresh-token authentication.',
-                      'Socket.io enables real-time doctor-patient messaging.',
-                      'Visit records stored with Mongoose ODM and MongoDB aggregation.',
-                      'Integrated payment flow for consultation fees.',
-                    ][sIdx] || ''}
-                    {project.slug === 'ombre-ash' && [
-                      'Hero section showcases 4 signature extraits with immersive storytelling.',
-                      'Collection page presents fragrance families with olfactory notes.',
-                      'Atelier section reveals craftsmanship and batch production details.',
-                      'Journal provides brand narrative and fragrance education content.',
-                      'Cart and checkout for 400-unit limited batches across 3 salons.',
-                    ][sIdx] || ''}
-                    {project.slug === 'biz-trade-mart' && [
-                      'Product catalogue with 10+ modules built on atomic design system.',
-                      'Shopping cart with optimistic UI updates and error boundaries.',
-                      'Escrow and order management with RESTful API contracts.',
-                      'Dashboard with lazy-loading, memoization achieving Lighthouse 91.',
-                    ][sIdx] || ''}
-                  </p>
+                  ))}
                 </div>
-              </div>
-            ))}
+              )}
+            </div>
+          )}
+
+          <div className="space-y-4">
+            <h4 className="font-headline-sm text-bone-white">Pipeline Breakdown</h4>
+            <div className="space-y-4">
+              {projectDiagram[project.slug].map((step, sIdx) => (
+                <div key={sIdx} id={`step-${sIdx}`} className="flex gap-4 p-4 bg-surface-container-low border border-border-hairline rounded-lg scroll-mt-24">
+                  <span className="flex-shrink-0 w-8 h-8 flex items-center justify-center bg-primary-container text-surface-container-lowest font-label-caps text-label-caps rounded-full text-sm">
+                    {sIdx + 1}
+                  </span>
+                  <div className="flex-1">
+                    <h5 className="font-headline-sm text-bone-white">{step}</h5>
+                    <p className="font-body-md text-tertiary mt-1">
+                      {project.slug === 'repogent-ai' && [
+                        'Repository URL or ZIP is ingested and validated for supported languages.',
+                        'Abstract Syntax Tree parsing extracts symbols, imports, and dependencies across files.',
+                        'Multi-agent graph builds semantic dependency graph with file-to-file relationships.',
+                        'Chat and scan interfaces enable natural-language querying of the generated graph.',
+                      ][sIdx] || ''}
+                      {project.slug === 'findly-ai' && [
+                        'User research question is decomposed into searchable sub-queries.',
+                        'Query decomposition breaks complex questions into atomic search tasks.',
+                        'Web crawler fetches and extracts content from relevant sources.',
+                        'Synthesis agent combines findings into coherent narrative with citations.',
+                        'Quality gate scores draft (1-10); triggers rewrite if below 7.',
+                        'Final revision produces comprehensive cited research brief.',
+                      ][sIdx] || ''}
+                      {project.slug === 'mediconnect' && [
+                        'Patient searches for doctors by specialty, location, and availability.',
+                        'Real-time availability search with conflict-free booking logic.',
+                        'Appointment booking with JWT refresh-token authentication.',
+                        'Socket.io enables real-time doctor-patient messaging.',
+                        'Visit records stored with Mongoose ODM and MongoDB aggregation.',
+                        'Integrated payment flow for consultation fees.',
+                      ][sIdx] || ''}
+                      {project.slug === 'ombre-ash' && [
+                        'Hero section showcases 4 signature extraits with immersive storytelling.',
+                        'Collection page presents fragrance families with olfactory notes.',
+                        'Atelier section reveals craftsmanship and batch production details.',
+                        'Journal provides brand narrative and fragrance education content.',
+                        'Cart and checkout for 400-unit limited batches across 3 salons.',
+                      ][sIdx] || ''}
+                      {project.slug === 'biz-trade-mart' && [
+                        'Product catalogue with 10+ modules built on atomic design system.',
+                        'Shopping cart with optimistic UI updates and error boundaries.',
+                        'Escrow and order management with RESTful API contracts.',
+                        'Dashboard with lazy-loading, memoization achieving Lighthouse 91.',
+                      ][sIdx] || ''}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
-        {/* 6. Engineering Decisions */}
-        <div className="space-y-4">
-          <h3 className="font-headline-md text-headline-md text-bone-white">Engineering Decisions & Trade-offs</h3>
+        {/* 6. Impact */}
+        <div id="impact" className="space-y-4 p-6 bg-surface-container-low border border-border-hairline rounded-lg scroll-mt-24">
+          <h3 className="font-headline-md text-headline-md text-bone-white">Impact</h3>
+          <p className="font-body-lg text-bone-white">{projectOutcome[project.slug]}</p>
+        </div>
+
+        {/* 7. Lessons (Engineering Decisions) */}
+        <div id="lessons" className="space-y-6 scroll-mt-24">
+          <h3 className="font-headline-md text-headline-md text-bone-white">Lessons & Trade-offs</h3>
           <div className="space-y-4">
             {engineeringDecisions[project.slug].map((d, idx) => (
               <div key={idx} className="p-6 bg-surface-container-low border border-border-hairline rounded-lg">
@@ -387,7 +423,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
           </div>
         </div>
 
-        {/* 7. Screenshots */}
+        {/* 8. Screenshots */}
         <div className="space-y-4">
           <h3 className="font-headline-md text-headline-md text-bone-white">Product Screenshots</h3>
           <div className="space-y-6">
@@ -407,12 +443,6 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
               </p>
             </div>
           </div>
-        </div>
-
-        {/* 8. What I&apos;d Do Next */}
-        <div className="space-y-3 p-6 bg-surface-container-low border border-border-hairline rounded-lg">
-          <h3 className="font-headline-sm text-bone-white">What I&apos;d Do Next</h3>
-          <p className="font-body-md text-tertiary leading-relaxed">{whatIdDoNext[project.slug]}</p>
         </div>
 
         {/* Footer Navigation */}

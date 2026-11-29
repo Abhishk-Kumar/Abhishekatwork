@@ -52,6 +52,9 @@ export const metadata: Metadata = {
     title: `${profile.name} — ${profile.headline}`,
     description: profile.summary,
   },
+  icons: {
+    icon: '/favicon.svg',
+  },
 }
 
 export default function RootLayout({
@@ -100,10 +103,8 @@ export default function RootLayout({
   <div className="glow-orb glow-c aria-hidden" />
   <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,87,34,0.05),transparent_60%)]" />
 </div>
-        <div className="relative z-10">
-          <ScrollProgress />
-          <Header hasResumePdf={hasResumePdf} />
-        </div>
+        <ScrollProgress />
+        <Header hasResumePdf={hasResumePdf} />
         <div id="main-content" className="relative z-10">{children}</div>
         <div className="relative z-10">
           <Footer hasResumePdf={hasResumePdf} />

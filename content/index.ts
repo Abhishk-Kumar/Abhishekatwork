@@ -4,7 +4,7 @@ import { z } from 'zod'
 export const profile: Profile = profileSchema.parse({
   name: "Abhishek Kumar",
   headline: "AI Engineer | Full-Stack Engineer",
-  location: "Kanpur, India",
+  location: "Kanpur, India (Remote)",
   email: "abhishkdk@gmail.com",
   availability: null,
   workPreference: null,
@@ -13,7 +13,7 @@ export const profile: Profile = profileSchema.parse({
     github: "https://github.com/Abhishk-Kumar",
     resumePdf: "/resume.pdf",
   },
-  summary: "AI Engineer with 1.5+ years of experience building LLM-powered products, from RAG pipelines and multi-agent LangGraph workflows to the full-stack apps around them (React/Next.js, FastAPI, Node.js). Improved response relevance by 35% and cut latency by 30% on an AI copilot at Planto AI; shipped deployed projects including Repogent AI (codebase onboarding agent) and Findly.AI (autonomous research platform with a quality-gated revision loop). B.Tech candidate in CSE (AI & ML), seeking an AI Engineer role.",
+  summary: "AI Engineer with 1.5+ years of experience building LLM-powered products, from RAG pipelines and multi-agent LangGraph workflows to the full-stack apps around them (React/Next.js, FastAPI, Node.js). Improved response relevance by 35% and cut latency by 30% on an AI copilot at Planto AI; shipped projects including Repogent AI (codebase onboarding agent) and Findly.AI (autonomous research platform with a quality-gated revision loop). B.Tech candidate in CSE (AI & ML), seeking an AI Engineer role.",
   originStory: "I started with a Computer Science diploma in 2021, then moved into a B.Tech in CSE (AI & ML) in 2024. In late 2024 I worked in two directions at once: as a frontend developer on a B2B marketplace, where I learned performance, design systems and shipping to real users, and as an AI research intern, where I learned how to measure RAG quality and cut latency. I then combined both skill sets into my own projects: agents with state machines, quality gates and streaming interfaces. What I care about most now is retrieval quality, evaluation and making AI products dependable.",
 })
 

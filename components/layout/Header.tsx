@@ -103,10 +103,10 @@ export const Header: FC<HeaderProps> = ({ hasResumePdf = false, hasApiKey = fals
   return (
     <>
       <header
-        className={`sticky top-0 z-40 w-full border-b border-border-hairline transition-transform duration-350 ease-out ${
+        className={`sticky top-0 z-40 w-full border-b border-border-hairline transition-transform duration-350 ease-out bg-background/95 backdrop-blur-md ${
           headerVisible
-            ? 'translate-y-0 bg-background/95 backdrop-blur-md'
-            : '-translate-y-full bg-background/95 backdrop-blur-md'
+            ? 'translate-y-0'
+            : '-translate-y-full'
         }`}
       >
         <div className="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">

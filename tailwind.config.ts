@@ -9,6 +9,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        'background': '#141312',
         'inverse-primary': '#b02f00',
         'border-hairline': '#262220',
         'on-surface-variant': '#e4beb4',
